@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://dsry3p008gipg"]
+
+[ext_resource type="PackedScene" uid="uid://ppu5i7t05070" path="res://scenes/space_background.tscn" id="1_dd7lk"]
+
+[node name="BuildCreator" type="Node2D" unique_id=1284623185]
+
+[node name="Background" parent="." unique_id=857109876 instance=ExtResource("1_dd7lk")]
+autoscroll = Vector2(50, 50)
