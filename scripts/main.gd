@@ -24,7 +24,7 @@ var current_scene = null:
 func _ready() -> void:
 	current_scene = main_menu
 	
-	main_menu.start_button_pressed.connect(change_scene.bind(space))
+	Globals.start_pressed.connect(change_scene.bind(space))
 
 func change_scene(new_scene) -> void:
 	current_scene = new_scene

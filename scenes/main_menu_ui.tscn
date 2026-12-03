@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://bnbj07d2dw85t"]
 
-[ext_resource type="Script" uid="uid://bkr4hbkry5vbh" path="res://scripts/main_menu_ui.gd" id="1_ekxnf"]
 [ext_resource type="FontFile" uid="uid://bsq2wc5h6gm3" path="res://fonts/PressStart2P-Regular.ttf" id="2_4pl3l"]
 
 [node name="MainMenuUI" type="Control" unique_id=1512410086]
@@ -12,7 +11,6 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-script = ExtResource("1_ekxnf")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1665364699]
 layout_mode = 0
