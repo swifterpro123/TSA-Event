@@ -1,7 +1,6 @@
 extends Node2D
 
 const BASE_STATS := {"Forensics": 0, "Perception": 0, "Intelligence": 0, "Signal": 0}
-# First stat gets +2, second gets +1. These two are also the proficiencies.
 const SPECIALTIES := {
 	"Investigator": ["Forensics", "Perception"],
 	"Navigator": ["Signal", "Perception"],
@@ -21,13 +20,12 @@ var _specialty_line: Label
 func _ready() -> void:
 	_setup_name_input()
 
-	# The specialty line gets its own label so it can pop by itself.
 	var info: Label = $UIText/InfoLabel
 	info.text = "Race: Rokiurha\nPlanet: Naifa\nOccupation: Scout"
 	_specialty_line = info.duplicate()
 	_specialty_line.position.y += 3 * (info.get_line_height() + info.get_theme_constant("line_spacing"))
 	$UIText.add_child(_specialty_line)
-	_specialty_line.size = Vector2.ZERO # shrink to the text
+	_specialty_line.size = Vector2.ZERO
 
 	var group := ButtonGroup.new()
 	for specialty: String in SPECIALTIES:
@@ -45,18 +43,16 @@ func _setup_name_input() -> void:
 	input.name = "NameInput"
 	input.placeholder_text = "[input]"
 	input.max_length = 16
-	input.position = label.position + Vector2(prefix_width, -4) # -4 lines the text up with "Name:"
+	input.position = label.position + Vector2(prefix_width, -4)
 	input.add_theme_color_override("font_color", Color.WHITE)
-	input.size = Vector2(538 - input.position.x, label.size.y) # 538 = inside edge of the file panel
+	input.size = Vector2(538 - input.position.x, label.size.y) 
 	input.add_theme_font_size_override("font_size", label.get_theme_font_size("font_size"))
 	input.add_theme_color_override("font_placeholder_color", Color.WHITE)
-	# No box, so it looks like the rest of the text.
 	input.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
 	input.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	input.text_submitted.connect(func(_text: String) -> void: input.release_focus())
 	$UIText.add_child(input)
 
-	# Clicking the "Name:" part starts typing too.
 	label.size.x = prefix_width
 	label.mouse_filter = Control.MOUSE_FILTER_STOP
 	label.gui_input.connect(func(event: InputEvent) -> void:
@@ -77,7 +73,6 @@ func _make_card(specialty: String, group: ButtonGroup) -> Button:
 	button.pivot_offset = button.size / 2
 	$UIText.add_child(button)
 
-	# The cards are painted into one image, so cut this card out to be able to scale it.
 	var art: Sprite2D = $CharSelection
 	var crop := AtlasTexture.new()
 	crop.atlas = art.texture
@@ -107,13 +102,12 @@ func _scale_to(node: Control, amount: float) -> void:
 
 
 func _pop(node: Control) -> void:
-	node.pivot_offset = Vector2(0, node.size.y / 2) # grow from the left edge, where the text is
+	node.pivot_offset = Vector2(0, node.size.y / 2)
 	var tween := _new_tween(node)
 	tween.tween_property(node, "scale", Vector2.ONE * 1.2, 0.08)
 	tween.tween_property(node, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 
-# Stops the node's previous tween so quick clicks don't fight each other.
 func _new_tween(node: Control) -> Tween:
 	if node.has_meta("tween"):
 		node.get_meta("tween").kill()
@@ -122,11 +116,10 @@ func _new_tween(node: Control) -> Tween:
 	return tween
 
 
-# Always rebuilds from BASE_STATS, so bonuses never stack when switching.
 func _select(specialty: String) -> void:
 	if specialty == _selected:
 		return
-	var animate := _selected != "" # no pop when the screen first opens
+	var animate := _selected != ""
 	_selected = specialty
 
 	var primary: String = SPECIALTIES[specialty][0]
@@ -142,7 +135,6 @@ func _select(specialty: String) -> void:
 			if animate:
 				_pop(value)
 
-	# The one bonus label moves to whichever card is selected.
 	_bonus_label.reparent(_buttons[specialty], false)
 	_bonus_label.position = Vector2(40, 74)
 	_bonus_label.text = "+2 %s\n+1 %s" % [SHORT_NAMES[primary], SHORT_NAMES[secondary]]
