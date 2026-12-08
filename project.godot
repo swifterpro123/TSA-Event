@@ -22,6 +22,11 @@ config/icon="res://assets/icon.svg"
 [autoload]
 
 Globals="*uid://01augls0m4ac"
+_mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_ai/plugin.cfg")
 
 [global_group]
 
