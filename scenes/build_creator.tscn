@@ -1,8 +1,252 @@
 [gd_scene format=3 uid="uid://dsry3p008gipg"]
 
 [ext_resource type="PackedScene" uid="uid://ppu5i7t05070" path="res://scenes/space_background.tscn" id="1_dd7lk"]
+[ext_resource type="Script" uid="uid://us8h5iwjf3cw" path="res://scripts/build_creator.gd" id="1_ll5k0"]
+[ext_resource type="Texture2D" uid="uid://b0fl67xd8gpyf" path="res://assets/char selection.png" id="2_ppuga"]
 
 [node name="BuildCreator" type="Node2D" unique_id=1284623185]
+script = ExtResource("1_ll5k0")
 
 [node name="Background" parent="." unique_id=857109876 instance=ExtResource("1_dd7lk")]
 autoscroll = Vector2(50, 50)
+
+[node name="CharSelection" type="Sprite2D" parent="." unique_id=411575117]
+position = Vector2(596, 332)
+texture = ExtResource("2_ppuga")
+
+[node name="UIText" type="Control" parent="." unique_id=831630211]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+
+[node name="NameLabel" type="Label" parent="UIText" unique_id=23594454]
+layout_mode = 0
+offset_left = 365.0
+offset_top = 60.0
+offset_right = 530.0
+offset_bottom = 92.0
+theme_override_font_sizes/font_size = 22
+text = "Name: [input]"
+
+[node name="InfoLabel" type="Label" parent="UIText" unique_id=1064503034]
+layout_mode = 0
+offset_left = 365.0
+offset_top = 95.0
+offset_right = 535.0
+offset_bottom = 192.0
+theme_override_font_sizes/font_size = 13
+text = "Race: Rokiurha
+Planet: Naifa
+Occupation: Scout
+Specialty: Investigator"
+
+[node name="ProficienciesHeader" type="Label" parent="UIText" unique_id=1140039527]
+layout_mode = 0
+offset_left = 365.0
+offset_top = 183.0
+offset_right = 530.0
+offset_bottom = 215.0
+theme_override_font_sizes/font_size = 22
+text = "Proficiencies:"
+
+[node name="ProficienciesList" type="Label" parent="UIText" unique_id=1075535944]
+layout_mode = 0
+offset_left = 365.0
+offset_top = 219.0
+offset_right = 530.0
+offset_bottom = 268.0
+theme_override_font_sizes/font_size = 15
+text = "-Forensics
+-Perception"
+
+[node name="FileHeader" type="Label" parent="UIText" unique_id=1837944577]
+layout_mode = 0
+offset_left = 157.0
+offset_top = 299.0
+offset_right = 407.0
+offset_bottom = 331.0
+theme_override_font_sizes/font_size = 22
+text = "File Information:"
+
+[node name="FileText" type="Label" parent="UIText" unique_id=644584090]
+layout_mode = 0
+offset_left = 157.0
+offset_top = 339.0
+offset_right = 529.0
+offset_bottom = 394.0
+theme_override_font_sizes/font_size = 12
+text = "Assigned Captain of Scouting Ship RX-1B, Class 3
+Sent into the void to track down their ships and find out the truth."
+autowrap_mode = 3
+
+[node name="BackgroundHeader" type="Label" parent="UIText" unique_id=357735264]
+layout_mode = 0
+offset_left = 157.0
+offset_top = 405.0
+offset_right = 407.0
+offset_bottom = 437.0
+theme_override_font_sizes/font_size = 22
+text = "Relevant Background:"
+
+[node name="SpecialtyHeader" type="Label" parent="UIText" unique_id=828186933]
+layout_mode = 0
+offset_left = 642.0
+offset_top = 53.0
+offset_right = 842.0
+offset_bottom = 85.0
+theme_override_font_sizes/font_size = 22
+text = "Specialty"
+
+[node name="InvestigatorLabel" type="Label" parent="UIText" unique_id=848390166]
+layout_mode = 0
+offset_left = 647.0
+offset_top = 264.0
+offset_right = 740.0
+offset_bottom = 287.0
+rotation = -1.5708
+theme_override_font_sizes/font_size = 15
+text = "Investigator"
+
+[node name="InvestigatorBonus" type="Label" parent="UIText" unique_id=877635447]
+layout_mode = 0
+offset_left = 678.0
+offset_top = 190.0
+offset_right = 727.0
+offset_bottom = 239.0
+theme_override_font_sizes/font_size = 12
+text = "+2 For
++1 Per"
+
+[node name="NavigatorLabel" type="Label" parent="UIText" unique_id=1613947023]
+layout_mode = 0
+offset_left = 752.0
+offset_top = 264.0
+offset_right = 842.0
+offset_bottom = 287.0
+rotation = -1.5708
+theme_override_font_sizes/font_size = 15
+text = "Navigator"
+
+[node name="ScientistLabel" type="Label" parent="UIText" unique_id=2066882025]
+layout_mode = 0
+offset_left = 858.0
+offset_top = 264.0
+offset_right = 948.0
+offset_bottom = 287.0
+rotation = -1.5708
+theme_override_font_sizes/font_size = 15
+text = "Scientist"
+
+[node name="AnalystLabel" type="Label" parent="UIText" unique_id=683928498]
+layout_mode = 0
+offset_left = 961.0
+offset_top = 264.0
+offset_right = 1051.0
+offset_bottom = 287.0
+rotation = -1.5708
+theme_override_font_sizes/font_size = 15
+text = "Analyst"
+
+[node name="StatsHeader" type="Label" parent="UIText" unique_id=2142843084]
+layout_mode = 0
+offset_left = 647.0
+offset_top = 376.0
+offset_right = 827.0
+offset_bottom = 408.0
+theme_override_font_sizes/font_size = 22
+text = "Stats"
+
+[node name="ForensicsName" type="Label" parent="UIText" unique_id=2027868616]
+layout_mode = 0
+offset_left = 660.0
+offset_top = 449.0
+offset_right = 825.0
+offset_bottom = 479.0
+theme_override_font_sizes/font_size = 15
+text = "Forensics"
+vertical_alignment = 1
+
+[node name="PerceptionName" type="Label" parent="UIText" unique_id=1388855475]
+layout_mode = 0
+offset_left = 660.0
+offset_top = 485.0
+offset_right = 825.0
+offset_bottom = 515.0
+theme_override_font_sizes/font_size = 15
+text = "Perception"
+vertical_alignment = 1
+
+[node name="IntelligenceName" type="Label" parent="UIText" unique_id=100749863]
+layout_mode = 0
+offset_left = 660.0
+offset_top = 523.0
+offset_right = 825.0
+offset_bottom = 553.0
+theme_override_font_sizes/font_size = 15
+text = "Intelligence"
+vertical_alignment = 1
+
+[node name="SignalName" type="Label" parent="UIText" unique_id=1314344555]
+layout_mode = 0
+offset_left = 660.0
+offset_top = 560.0
+offset_right = 825.0
+offset_bottom = 590.0
+theme_override_font_sizes/font_size = 15
+text = "Signal Analysis"
+vertical_alignment = 1
+
+[node name="ForensicsValue" type="Label" parent="UIText" unique_id=1904164326]
+layout_mode = 0
+offset_left = 846.0
+offset_top = 449.0
+offset_right = 966.0
+offset_bottom = 479.0
+theme_override_font_sizes/font_size = 15
+text = "5 (+2)"
+vertical_alignment = 1
+
+[node name="PerceptionValue" type="Label" parent="UIText" unique_id=2063451870]
+layout_mode = 0
+offset_left = 846.0
+offset_top = 485.0
+offset_right = 966.0
+offset_bottom = 515.0
+theme_override_font_sizes/font_size = 15
+text = "3 (+1)"
+vertical_alignment = 1
+
+[node name="IntelligenceValue" type="Label" parent="UIText" unique_id=1047315676]
+layout_mode = 0
+offset_left = 846.0
+offset_top = 523.0
+offset_right = 966.0
+offset_bottom = 553.0
+theme_override_font_sizes/font_size = 15
+text = "1"
+vertical_alignment = 1
+
+[node name="SignalValue" type="Label" parent="UIText" unique_id=465239818]
+layout_mode = 0
+offset_left = 846.0
+offset_top = 560.0
+offset_right = 966.0
+offset_bottom = 590.0
+theme_override_font_sizes/font_size = 15
+text = "1"
+vertical_alignment = 1
+
+[node name="BackgroundText" type="RichTextLabel" parent="UIText" unique_id=485392618]
+layout_mode = 0
+offset_left = 157.0
+offset_top = 445.0
+offset_right = 529.0
+offset_bottom = 593.0
+mouse_filter = 2
+theme_override_font_sizes/normal_font_size = 11
+bbcode_enabled = true
+text = "[bgcolor=#000000][color=#b266ff][shake rate=18 level=5]#%&@$!?#[/shake][/color][/bgcolor] leader of the [bgcolor=#000000][color=#b266ff][shake rate=18 level=5]$#!%&[/shake][/color][/bgcolor], and 3 of their [bgcolor=#000000][color=#b266ff][shake rate=18 level=5]&?#@%$![/shake][/color][/bgcolor] sent on a secret diplomatic mission to confirm and form an alliance with the neighboring [bgcolor=#000000][color=#b266ff][shake rate=18 level=5]%@#!$&?#%@[/shake][/color][/bgcolor].
+Ships awaiting their return were set-up outside the void, but
+after [bgcolor=#000000][color=#b266ff][shake rate=18 level=5]#?&%[/shake][/color][/bgcolor] weeks, they had not returned.
+Small hints of [bgcolor=#000000][color=#b266ff][shake rate=18 level=5]!$%#@&?!%#[/shake][/color][/bgcolor] were found within the void leading the government to send scouts and investigators to find out what happened and to retrieve the missing people."
+scroll_active = false
