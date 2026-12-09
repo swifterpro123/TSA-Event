@@ -10,6 +10,16 @@ const SPECIALTIES := {
 const SHORT_NAMES := {"Forensics": "For", "Perception": "Per", "Intelligence": "Int", "Signal": "Sig"}
 const FULL_NAMES := {"Forensics": "Forensics", "Perception": "Perception", "Intelligence": "Intelligence", "Signal": "Signal Analysis"}
 
+const CARD_CORNERS := {
+	"Investigator": Vector2(42, -216),
+	"Navigator": Vector2(146, -216),
+	"Scientist": Vector2(250, -216),
+	"Analyst": Vector2(353, -216),
+}
+const CARD_SIZE := Vector2(90, 156)
+const FILE_PANEL_RIGHT := -58.0
+
+var _bonus_offset: Vector2
 var _buttons := {}
 var _selected := ""
 var _specialty_line: Label
@@ -30,8 +40,17 @@ func _ready() -> void:
 	var group := ButtonGroup.new()
 	for specialty: String in SPECIALTIES:
 		_buttons[specialty] = _make_card(specialty, group)
+	_bonus_offset = _bonus_label.position - _buttons["Investigator"].position
 	_buttons["Investigator"].button_pressed = true
 	_select("Investigator")
+
+	var continue_button: TextureButton = $ContinueButton
+	_add_button_animation(continue_button)
+	
+	# transitions to the space thingy when u click button
+	continue_button.pressed.connect(func() -> void:
+		continue_button.disabled = true
+		Globals.requested_transition_to_space.emit())
 
 
 func _setup_name_input() -> void:
@@ -45,7 +64,9 @@ func _setup_name_input() -> void:
 	input.max_length = 16
 	input.position = label.position + Vector2(prefix_width, -4)
 	input.add_theme_color_override("font_color", Color.WHITE)
-	input.size = Vector2(538 - input.position.x, label.size.y) 
+	var art: Sprite2D = $CharSelection
+	var panel_edge: Vector2 = $UIText.get_transform().affine_inverse() * art.to_global(Vector2(FILE_PANEL_RIGHT, 0))
+	input.size = Vector2(panel_edge.x - input.position.x, label.size.y)
 	input.add_theme_font_size_override("font_size", label.get_theme_font_size("font_size"))
 	input.add_theme_color_override("font_placeholder_color", Color.WHITE)
 	input.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
@@ -60,7 +81,7 @@ func _setup_name_input() -> void:
 			input.grab_focus()
 			input.edit())
 
-
+# basically js creates an invis button over the ui cuz the sprite maker (rishi) did some goofy things
 func _make_card(specialty: String, group: ButtonGroup) -> Button:
 	var label: Label = get_node("UIText/%sLabel" % specialty)
 	var button := Button.new()
@@ -68,33 +89,38 @@ func _make_card(specialty: String, group: ButtonGroup) -> Button:
 	button.flat = true
 	button.toggle_mode = true
 	button.button_group = group
-	button.position = Vector2(label.offset_left - 9, 116)
-	button.size = Vector2(90, 156)
-	button.pivot_offset = button.size / 2
+	var art: Sprite2D = $CharSelection
+	var to_ui: Transform2D = $UIText.get_transform().affine_inverse()
+	button.position = to_ui * art.to_global(CARD_CORNERS[specialty])
+	button.size = CARD_SIZE * art.scale / $UIText.scale
 	$UIText.add_child(button)
 
-	var art: Sprite2D = $CharSelection
 	var crop := AtlasTexture.new()
 	crop.atlas = art.texture
-	crop.region = Rect2(button.position - (art.position - art.texture.get_size() / 2), button.size)
+	crop.region = Rect2(CARD_CORNERS[specialty] + art.texture.get_size() / 2, CARD_SIZE)
 	var picture := TextureRect.new()
 	picture.texture = crop
+	picture.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	picture.size = button.size
 	picture.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	picture.visible = false
 	button.add_child(picture)
 	label.reparent(button)
 
-	button.mouse_entered.connect(func() -> void:
-		picture.visible = true
-		_scale_to(button, 1.06))
-	button.mouse_exited.connect(func() -> void:
-		picture.visible = false
-		_scale_to(button, 1.0))
+	button.mouse_entered.connect(func() -> void: picture.visible = true)
+	button.mouse_exited.connect(func() -> void: picture.visible = false)
+	_add_button_animation(button)
+	button.pressed.connect(_select.bind(specialty))
+	return button
+
+# lil tween 
+func _add_button_animation(button: BaseButton) -> void:
+	button.pivot_offset = button.size / 2
+	button.mouse_entered.connect(_scale_to.bind(button, 1.06))
+	button.mouse_exited.connect(_scale_to.bind(button, 1.0))
 	button.button_down.connect(_scale_to.bind(button, 0.94))
 	button.button_up.connect(func() -> void:
 		_scale_to(button, 1.06 if button.is_hovered() else 1.0))
-	button.pressed.connect(_select.bind(specialty))
-	return button
 
 
 func _scale_to(node: Control, amount: float) -> void:
@@ -115,7 +141,7 @@ func _new_tween(node: Control) -> Tween:
 	node.set_meta("tween", tween)
 	return tween
 
-
+# adds the + stuff
 func _select(specialty: String) -> void:
 	if specialty == _selected:
 		return
@@ -136,7 +162,7 @@ func _select(specialty: String) -> void:
 				_pop(value)
 
 	_bonus_label.reparent(_buttons[specialty], false)
-	_bonus_label.position = Vector2(40, 74)
+	_bonus_label.position = _bonus_offset
 	_bonus_label.text = "+2 %s\n+1 %s" % [SHORT_NAMES[primary], SHORT_NAMES[secondary]]
 
 	_specialty_line.text = "Specialty: " + specialty

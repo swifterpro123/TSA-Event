@@ -28,13 +28,13 @@ func _ready() -> void:
 	current_scene = main_menu
 	
 	Globals.requested_transition_to_build_creator.connect(fade_to_scene.bind(BUILD_CREATOR_SCENE.instantiate()))
-	Globals.requested_transition_to_space.connect(change_scene.bind(space))
+	Globals.requested_transition_to_space.connect(fade_to_scene.bind(space))
 	Globals.requested_transition_to_interior.connect(change_scene.bind(ship_interior))
 
 func change_scene(new_scene) -> void:
 	current_scene = new_scene
 
-# fade to black, swap scenes while hidden, fade back in
+# fade to black, swap scenes while hidden, fade back in (this is the fade to black transition btw)
 func fade_to_scene(new_scene: Node) -> void:
 	var layer := CanvasLayer.new()
 	layer.layer = 100

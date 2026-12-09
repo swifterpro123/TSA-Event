@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://ppu5i7t05070" path="res://scenes/space_background.tscn" id="1_dd7lk"]
 [ext_resource type="Script" uid="uid://us8h5iwjf3cw" path="res://scripts/build_creator.gd" id="1_ll5k0"]
 [ext_resource type="Texture2D" uid="uid://b0fl67xd8gpyf" path="res://assets/char selection.png" id="2_ppuga"]
+[ext_resource type="Texture2D" uid="uid://b872bed04kjfn" path="res://assets/continue button.png" id="4_fv4wr"]
 
 [node name="BuildCreator" type="Node2D" unique_id=1284623185]
 script = ExtResource("1_ll5k0")
@@ -11,29 +12,35 @@ script = ExtResource("1_ll5k0")
 autoscroll = Vector2(50, 50)
 
 [node name="CharSelection" type="Sprite2D" parent="." unique_id=411575117]
-position = Vector2(596, 332)
+position = Vector2(588, 304)
+scale = Vector2(0.95, 0.95)
 texture = ExtResource("2_ppuga")
 
 [node name="UIText" type="Control" parent="." unique_id=831630211]
 layout_mode = 3
 anchors_preset = 0
+offset_left = -8.0
+offset_top = -28.0
+offset_right = -8.0
+offset_bottom = -28.0
+scale = Vector2(0.95, 0.95)
 mouse_filter = 2
 
 [node name="NameLabel" type="Label" parent="UIText" unique_id=23594454]
 layout_mode = 0
-offset_left = 365.0
-offset_top = 60.0
-offset_right = 530.0
-offset_bottom = 92.0
+offset_left = 376.8421
+offset_top = 73.68421
+offset_right = 541.8421
+offset_bottom = 105.68421
 theme_override_font_sizes/font_size = 22
 text = "Name: [input]"
 
 [node name="InfoLabel" type="Label" parent="UIText" unique_id=1064503034]
 layout_mode = 0
-offset_left = 365.0
-offset_top = 95.0
-offset_right = 535.0
-offset_bottom = 192.0
+offset_left = 375.7895
+offset_top = 109.47369
+offset_right = 545.7895
+offset_bottom = 206.4737
 theme_override_font_sizes/font_size = 13
 text = "Race: Rokiurha
 Planet: Naifa
@@ -42,38 +49,38 @@ Specialty: Investigator"
 
 [node name="ProficienciesHeader" type="Label" parent="UIText" unique_id=1140039527]
 layout_mode = 0
-offset_left = 365.0
-offset_top = 183.0
-offset_right = 530.0
-offset_bottom = 215.0
+offset_left = 375.7895
+offset_top = 194.73685
+offset_right = 540.78955
+offset_bottom = 226.73685
 theme_override_font_sizes/font_size = 22
 text = "Proficiencies:"
 
 [node name="ProficienciesList" type="Label" parent="UIText" unique_id=1075535944]
 layout_mode = 0
-offset_left = 365.0
-offset_top = 219.0
-offset_right = 530.0
-offset_bottom = 268.0
+offset_left = 376.8421
+offset_top = 238.94737
+offset_right = 541.8421
+offset_bottom = 287.9474
 theme_override_font_sizes/font_size = 15
 text = "-Forensics
 -Perception"
 
 [node name="FileHeader" type="Label" parent="UIText" unique_id=1837944577]
 layout_mode = 0
-offset_left = 157.0
-offset_top = 299.0
-offset_right = 407.0
-offset_bottom = 331.0
+offset_left = 182.10527
+offset_top = 305.26318
+offset_right = 432.1053
+offset_bottom = 337.26318
 theme_override_font_sizes/font_size = 22
 text = "File Information:"
 
 [node name="FileText" type="Label" parent="UIText" unique_id=644584090]
 layout_mode = 0
-offset_left = 157.0
-offset_top = 339.0
-offset_right = 529.0
-offset_bottom = 394.0
+offset_left = 178.94737
+offset_top = 343.1579
+offset_right = 550.9474
+offset_bottom = 400.1579
 theme_override_font_sizes/font_size = 12
 text = "Assigned Captain of Scouting Ship RX-1B, Class 3
 Sent into the void to track down their ships and find out the truth."
@@ -81,167 +88,167 @@ autowrap_mode = 3
 
 [node name="BackgroundHeader" type="Label" parent="UIText" unique_id=357735264]
 layout_mode = 0
-offset_left = 157.0
-offset_top = 405.0
-offset_right = 407.0
-offset_bottom = 437.0
+offset_left = 180.0
+offset_top = 405.26315
+offset_right = 430.0
+offset_bottom = 437.26315
 theme_override_font_sizes/font_size = 22
 text = "Relevant Background:"
 
 [node name="SpecialtyHeader" type="Label" parent="UIText" unique_id=828186933]
 layout_mode = 0
-offset_left = 642.0
-offset_top = 53.0
-offset_right = 842.0
-offset_bottom = 85.0
+offset_left = 680.00006
+offset_top = 82.10527
+offset_right = 880.00006
+offset_bottom = 114.10527
 theme_override_font_sizes/font_size = 22
 text = "Specialty"
 
 [node name="InvestigatorLabel" type="Label" parent="UIText" unique_id=848390166]
 layout_mode = 0
-offset_left = 647.0
-offset_top = 264.0
-offset_right = 740.0
-offset_bottom = 287.0
+offset_left = 670.52637
+offset_top = 268.42105
+offset_right = 763.52637
+offset_bottom = 291.42105
 rotation = -1.5708
 theme_override_font_sizes/font_size = 15
 text = "Investigator"
 
 [node name="InvestigatorBonus" type="Label" parent="UIText" unique_id=877635447]
 layout_mode = 0
-offset_left = 678.0
-offset_top = 190.0
-offset_right = 727.0
-offset_bottom = 239.0
+offset_left = 701.0526
+offset_top = 201.05264
+offset_right = 750.0526
+offset_bottom = 250.05264
 theme_override_font_sizes/font_size = 12
 text = "+2 For
 +1 Per"
 
 [node name="NavigatorLabel" type="Label" parent="UIText" unique_id=1613947023]
 layout_mode = 0
-offset_left = 752.0
-offset_top = 264.0
-offset_right = 842.0
-offset_bottom = 287.0
+offset_left = 776.84216
+offset_top = 267.3684
+offset_right = 866.84216
+offset_bottom = 290.3684
 rotation = -1.5708
 theme_override_font_sizes/font_size = 15
 text = "Navigator"
 
 [node name="ScientistLabel" type="Label" parent="UIText" unique_id=2066882025]
 layout_mode = 0
-offset_left = 858.0
-offset_top = 264.0
-offset_right = 948.0
-offset_bottom = 287.0
+offset_left = 882.1053
+offset_top = 264.2105
+offset_right = 972.1053
+offset_bottom = 287.2105
 rotation = -1.5708
 theme_override_font_sizes/font_size = 15
 text = "Scientist"
 
 [node name="AnalystLabel" type="Label" parent="UIText" unique_id=683928498]
 layout_mode = 0
-offset_left = 961.0
-offset_top = 264.0
-offset_right = 1051.0
-offset_bottom = 287.0
+offset_left = 985.26306
+offset_top = 263.15787
+offset_right = 1075.2631
+offset_bottom = 286.15787
 rotation = -1.5708
 theme_override_font_sizes/font_size = 15
 text = "Analyst"
 
 [node name="StatsHeader" type="Label" parent="UIText" unique_id=2142843084]
 layout_mode = 0
-offset_left = 647.0
-offset_top = 376.0
-offset_right = 827.0
-offset_bottom = 408.0
+offset_left = 681.0526
+offset_top = 392.6316
+offset_right = 861.0526
+offset_bottom = 424.6316
 theme_override_font_sizes/font_size = 22
 text = "Stats"
 
 [node name="ForensicsName" type="Label" parent="UIText" unique_id=2027868616]
 layout_mode = 0
-offset_left = 660.0
-offset_top = 449.0
-offset_right = 825.0
-offset_bottom = 479.0
+offset_left = 682.47375
+offset_top = 465.6316
+offset_right = 847.47375
+offset_bottom = 495.6316
 theme_override_font_sizes/font_size = 15
 text = "Forensics"
 vertical_alignment = 1
 
 [node name="PerceptionName" type="Label" parent="UIText" unique_id=1388855475]
 layout_mode = 0
-offset_left = 660.0
-offset_top = 485.0
-offset_right = 825.0
-offset_bottom = 515.0
+offset_left = 682.47375
+offset_top = 501.6316
+offset_right = 847.47375
+offset_bottom = 531.6316
 theme_override_font_sizes/font_size = 15
 text = "Perception"
 vertical_alignment = 1
 
 [node name="IntelligenceName" type="Label" parent="UIText" unique_id=100749863]
 layout_mode = 0
-offset_left = 660.0
-offset_top = 523.0
-offset_right = 825.0
-offset_bottom = 553.0
+offset_left = 682.47375
+offset_top = 539.6316
+offset_right = 847.47375
+offset_bottom = 569.6316
 theme_override_font_sizes/font_size = 15
 text = "Intelligence"
 vertical_alignment = 1
 
 [node name="SignalName" type="Label" parent="UIText" unique_id=1314344555]
 layout_mode = 0
-offset_left = 660.0
-offset_top = 560.0
-offset_right = 825.0
-offset_bottom = 590.0
+offset_left = 682.47375
+offset_top = 576.6316
+offset_right = 847.47375
+offset_bottom = 606.6316
 theme_override_font_sizes/font_size = 15
 text = "Signal Analysis"
 vertical_alignment = 1
 
 [node name="ForensicsValue" type="Label" parent="UIText" unique_id=1904164326]
 layout_mode = 0
-offset_left = 846.0
-offset_top = 449.0
-offset_right = 966.0
-offset_bottom = 479.0
+offset_left = 868.47375
+offset_top = 465.6316
+offset_right = 988.47375
+offset_bottom = 495.6316
 theme_override_font_sizes/font_size = 15
 text = "5 (+2)"
 vertical_alignment = 1
 
 [node name="PerceptionValue" type="Label" parent="UIText" unique_id=2063451870]
 layout_mode = 0
-offset_left = 846.0
-offset_top = 485.0
-offset_right = 966.0
-offset_bottom = 515.0
+offset_left = 868.47375
+offset_top = 501.6316
+offset_right = 988.47375
+offset_bottom = 531.6316
 theme_override_font_sizes/font_size = 15
 text = "3 (+1)"
 vertical_alignment = 1
 
 [node name="IntelligenceValue" type="Label" parent="UIText" unique_id=1047315676]
 layout_mode = 0
-offset_left = 846.0
-offset_top = 523.0
-offset_right = 966.0
-offset_bottom = 553.0
+offset_left = 868.47375
+offset_top = 539.6316
+offset_right = 988.47375
+offset_bottom = 569.6316
 theme_override_font_sizes/font_size = 15
 text = "1"
 vertical_alignment = 1
 
 [node name="SignalValue" type="Label" parent="UIText" unique_id=465239818]
 layout_mode = 0
-offset_left = 846.0
-offset_top = 560.0
-offset_right = 966.0
-offset_bottom = 590.0
+offset_left = 868.47375
+offset_top = 576.6316
+offset_right = 988.47375
+offset_bottom = 606.6316
 theme_override_font_sizes/font_size = 15
 text = "1"
 vertical_alignment = 1
 
 [node name="BackgroundText" type="RichTextLabel" parent="UIText" unique_id=485392618]
 layout_mode = 0
-offset_left = 157.0
-offset_top = 445.0
-offset_right = 529.0
-offset_bottom = 593.0
+offset_left = 183.1579
+offset_top = 445.26315
+offset_right = 555.1579
+offset_bottom = 593.2632
 mouse_filter = 2
 theme_override_font_sizes/normal_font_size = 11
 bbcode_enabled = true
@@ -250,3 +257,11 @@ Ships awaiting their return were set-up outside the void, but
 after [bgcolor=#000000][color=#b266ff][shake rate=18 level=5]#?&%[/shake][/color][/bgcolor] weeks, they had not returned.
 Small hints of [bgcolor=#000000][color=#b266ff][shake rate=18 level=5]!$%#@&?!%#[/shake][/color][/bgcolor] were found within the void leading the government to send scouts and investigators to find out what happened and to retrieve the missing people."
 scroll_active = false
+
+[node name="ContinueButton" type="TextureButton" parent="." unique_id=1918328636]
+offset_left = 499.0
+offset_top = 552.0
+offset_right = 645.0
+offset_bottom = 686.0
+texture_normal = ExtResource("4_fv4wr")
+stretch_mode = 0
